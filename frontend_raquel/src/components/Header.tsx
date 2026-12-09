@@ -2,6 +2,7 @@ import { useState, useEffect} from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import SellPropertyModal from "./SellPropertyModal";
 import { authService } from "../services/api";
+import Logo from "./Logo";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -48,7 +49,7 @@ export default function Header() {
 
   const navLink = transparent
     ? "text-white/85 hover:text-white"
-    : "text-gray-500 hover:text-[#EA580C]";
+    : "text-white/60 hover:text-gold";
 
   return (
     <>
@@ -56,22 +57,12 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 h-[68px] flex items-center justify-between px-4 sm:px-[6vw] transition-all duration-300 ${
           transparent
             ? "bg-transparent border-b border-transparent"
-            : "bg-[#FFFDF9]/96 backdrop-blur-md border-b border-[#EA580C]/15 shadow-[0_2px_16px_rgba(234,88,12,0.08)]"
+            : "bg-ink/90 backdrop-blur-md border-b border-gold/15 shadow-[0_2px_20px_rgba(0,0,0,0.6)]"
         }`}
       >
         {/* Logo / marca RM */}
-        <Link to="/" className="flex items-center gap-2.5 no-underline group">
-          <span className="flex items-center justify-center w-9 h-9 rounded-lg bg-[#EA580C] text-white text-sm font-bold tracking-tight shadow-sm shadow-[#EA580C]/30 transition-transform group-hover:scale-105">
-            RM
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className={`text-[1.05rem] font-bold tracking-tight transition-colors ${transparent ? "text-white" : "text-gray-900"}`}>
-              Raquel Marinho
-            </span>
-            <span className={`text-[.55rem] font-semibold uppercase tracking-[.22em] transition-colors ${transparent ? "text-white/60" : "text-[#EA580C]"}`}>
-              Imóveis
-            </span>
-          </span>
+        <Link to="/" className="no-underline transition-transform hover:scale-[1.02]">
+          <Logo size={38} />
         </Link>
 
         <ul className="hidden md:flex items-center gap-8 list-none">
@@ -87,38 +78,38 @@ export default function Header() {
                 className={`w-44 px-3 py-1.5 text-sm rounded-lg outline-none transition-all focus:w-56 ${
                   transparent
                     ? "border border-white/40 bg-white/10 text-white placeholder-white/60 backdrop-blur-sm focus:border-white focus:bg-white/20"
-                    : "border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:border-[#EA580C] focus:bg-white"
+                    : "border border-white/10 bg-panel-2 text-white placeholder-white/30 focus:border-gold focus:bg-panel"
                 }`} />
             </form>
           )}
           <a href="https://wa.me/5554996582058?text=Olá!" target="_blank" rel="noopener noreferrer"
             className={`text-xs font-semibold uppercase tracking-wide px-5 py-2 rounded-lg border-[1.5px] transition-all cursor-pointer no-underline ${
               transparent
-                ? "border-white/70 text-white hover:bg-white hover:text-gray-900"
-                : "border-[#EA580C] text-[#EA580C] hover:bg-[#EA580C] hover:text-white"
+                ? "border-white/70 text-white hover:bg-gold hover:border-gold hover:text-ink"
+                : "border-gold text-gold hover:bg-gold hover:text-ink"
             }`}>Contato</a>
           {logada && (
             <Link to="/admin"
               className={`text-xs font-semibold uppercase tracking-wide px-4 py-2 rounded-lg transition-all no-underline ${
                 transparent
                   ? "bg-white/15 text-white border border-white/40 hover:bg-white/25"
-                  : "bg-[#EA580C]/10 text-[#EA580C] hover:bg-[#EA580C] hover:text-white"
+                  : "bg-gold/10 text-gold hover:bg-gold hover:text-ink"
               }`}>Painel</Link>
           )}
         </div>
 
-        <button onClick={() => setMenuOpen(!menuOpen)} className={`md:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer p-2 ${transparent ? "[&>span]:bg-white" : "[&>span]:bg-gray-900"}`}>
+        <button onClick={() => setMenuOpen(!menuOpen)} className={`md:hidden flex flex-col gap-1.5 bg-transparent border-none cursor-pointer p-2 ${transparent ? "[&>span]:bg-white" : "[&>span]:bg-gold"}`}>
           <span className="block w-6 h-0.5 transition-all" /><span className="block w-6 h-0.5 transition-all" /><span className="block w-4 h-0.5 transition-all" />
         </button>
 
         {menuOpen && (
-          <div className="absolute top-[68px] left-0 right-0 bg-white border-b border-gray-100 shadow-lg p-6 flex flex-col gap-4 md:hidden">
-            <a href="#catalogo" onClick={irParaCatalogo} className="text-sm font-medium text-gray-700 no-underline hover:text-[#EA580C] cursor-pointer">Imóveis</a>
-            <Link to="/sobre" onClick={() => setMenuOpen(false)} className="text-sm font-medium text-gray-700 no-underline hover:text-[#EA580C]">Sobre</Link>
-            <button onClick={() => { setSellOpen(true); setMenuOpen(false); }} className="text-left text-sm font-medium text-[#EA580C] bg-transparent border-none cursor-pointer p-0">Venda seu imóvel</button>
+          <div className="absolute top-[68px] left-0 right-0 bg-ink border-b border-gold/15 shadow-lg p-6 flex flex-col gap-4 md:hidden">
+            <a href="#catalogo" onClick={irParaCatalogo} className="text-sm font-medium text-white/80 no-underline hover:text-gold cursor-pointer">Imóveis</a>
+            <Link to="/sobre" onClick={() => setMenuOpen(false)} className="text-sm font-medium text-white/80 no-underline hover:text-gold">Sobre</Link>
+            <button onClick={() => { setSellOpen(true); setMenuOpen(false); }} className="text-left text-sm font-medium text-gold bg-transparent border-none cursor-pointer p-0">Venda seu imóvel</button>
             <a href="https://wa.me/5554996582058" target="_blank" rel="noopener noreferrer" className="text-center text-sm font-semibold uppercase tracking-wide px-5 py-2.5 bg-[#25D366] text-white rounded-sm no-underline">WhatsApp</a>
             {logada && (
-              <Link to="/admin" onClick={() => setMenuOpen(false)} className="text-center text-sm font-semibold uppercase tracking-wide px-5 py-2.5 bg-[#EA580C] text-white rounded-sm no-underline">Painel administrativo</Link>
+              <Link to="/admin" onClick={() => setMenuOpen(false)} className="text-center text-sm font-semibold uppercase tracking-wide px-5 py-2.5 bg-gold text-ink rounded-sm no-underline">Painel administrativo</Link>
             )}
           </div>
         )}

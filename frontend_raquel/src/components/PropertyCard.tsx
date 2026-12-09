@@ -24,13 +24,13 @@ export default function PropertyCard({ imovel }: PropertyCardProps) {
   return (
     <Link
       to={`/imovel/${imovel.id}`}
-      className="block no-underline rounded-xl overflow-hidden bg-white border border-[#EA580C]/15 shadow-[0_4px_16px_rgba(234,88,12,0.10)] transition-all duration-300 active:scale-[0.98] md:hover:-translate-y-2 md:hover:shadow-[0_12px_40px_rgba(234,88,12,0.18)] md:hover:border-[#EA580C]/35"
+      className="block no-underline rounded-xl overflow-hidden bg-panel border border-gold/15 shadow-[0_4px_20px_rgba(0,0,0,0.45)] transition-all duration-300 active:scale-[0.98] md:hover:-translate-y-2 md:hover:shadow-[0_12px_40px_rgba(230,165,50,0.15)] md:hover:border-gold/45"
     >
       {/* Imagem */}
-      <div className="overflow-hidden relative bg-gray-100">
+      <div className="overflow-hidden relative bg-panel-2">
         {foto ? (
           <>
-            {!imgLoaded && <div className="w-full h-[200px] md:h-[220px] bg-gray-100 animate-pulse" />}
+            {!imgLoaded && <div className="w-full h-[200px] md:h-[220px] bg-panel-2 animate-pulse" />}
             <img
               src={foto}
               alt={imovel.titulo}
@@ -39,7 +39,7 @@ export default function PropertyCard({ imovel }: PropertyCardProps) {
             />
           </>
         ) : (
-          <div className="w-full h-[200px] md:h-[220px] flex items-center justify-center bg-gray-50 text-gray-300 text-sm">
+          <div className="w-full h-[200px] md:h-[220px] flex items-center justify-center bg-panel-2 text-white/35 text-sm">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
           </div>
         )}
@@ -51,28 +51,28 @@ export default function PropertyCard({ imovel }: PropertyCardProps) {
             </span>
           </div>
         )}
-        <span className="absolute top-3 left-3 z-[2] px-2.5 py-1 bg-[#EA580C] text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-md">
+        <span className="absolute top-3 left-3 z-[2] px-2.5 py-1 bg-gold text-ink text-[.68rem] font-semibold uppercase tracking-wider rounded-md">
           {imovel.tipoImovel.replace("_", " ")}
         </span>
         {imovel.status === "RESERVADO" && (
           <span className="absolute top-3 right-3 z-[2] px-2.5 py-1 bg-amber-500 text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-md">Reservado</span>
         )}
         {imovel.status === "VENDIDO" && (
-          <span className="absolute top-3 right-3 z-[2] px-2.5 py-1 bg-gray-900 text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-md">Vendido</span>
+          <span className="absolute top-3 right-3 z-[2] px-2.5 py-1 bg-black text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-md">Vendido</span>
         )}
       </div>
 
       {/* Conteúdo */}
       <div className="p-4 md:p-5">
-        <p className="text-[.68rem] font-semibold uppercase tracking-wider mb-1 text-[#EA580C]">{imovel.codigoAgs}</p>
-        <h3 className="text-[.95rem] font-medium mb-1 text-gray-900 leading-snug">{imovel.titulo}</h3>
-        <p className="text-sm mb-3 text-gray-400">{imovel.bairro}, {imovel.cidade}</p>
-        <div className="flex gap-3 text-[.78rem] mb-4 pb-4 border-b border-[#EA580C]/10 text-gray-500">
+        <p className="text-[.68rem] font-semibold uppercase tracking-wider mb-1 text-gold">{imovel.codigoAgs}</p>
+        <h3 className="text-[.95rem] font-medium mb-1 text-white leading-snug">{imovel.titulo}</h3>
+        <p className="text-sm mb-3 text-white/50">{imovel.bairro}, {imovel.cidade}</p>
+        <div className="flex gap-3 text-[.78rem] mb-4 pb-4 border-b border-gold/10 text-white/60">
           {imovel.areaM2 > 0 && <span>{imovel.areaM2}m²</span>}
           {imovel.quartos > 0 && <span>{imovel.quartos} {imovel.quartos === 1 ? "quarto" : "quartos"}</span>}
           {imovel.vagasGaragem > 0 && <span>{imovel.vagasGaragem} {imovel.vagasGaragem === 1 ? "vaga" : "vagas"}</span>}
         </div>
-        <p className="text-xl font-bold text-[#EA580C] tracking-tight">{fmt(imovel.valorVenda)}</p>
+        <p className="text-xl font-bold text-gold tracking-tight">{fmt(imovel.valorVenda)}</p>
       </div>
     </Link>
   );

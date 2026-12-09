@@ -1,3 +1,4 @@
+import Logo from "../../components/Logo";
 import { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { agenciamentoService, authService } from "../../services/api";
@@ -179,28 +180,28 @@ export default function AdminForm() {
 
   const camposInvalidos = !form.titulo || !form.valorVenda || !form.cidade || !form.bairro || !form.areaM2;
 
-  const inp = "w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-sm text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/10 transition-colors";
-  const lbl = "block text-xs text-gray-500 uppercase tracking-wider mb-2";
+  const inp = "w-full px-4 py-3 bg-panel-2 border border-white/20 rounded-sm text-sm text-white placeholder:text-white/50 focus:outline-none focus:bg-panel focus:border-gold focus:ring-2 focus:ring-gold/10 transition-colors";
+  const lbl = "block text-xs text-white/60 uppercase tracking-wider mb-2";
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-ink flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-ink">
       {/* Header */}
-      <header className="bg-white border-b border-gray-100 px-4 sm:px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+      <header className="bg-panel border-b border-white/[0.06] px-4 sm:px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-2 sm:gap-4">
-          <Link to="/admin" className="text-xl font-bold tracking-tight no-underline text-gray-900">
-            Raquel<span className="text-[#EA580C]">.</span>
+          <Link to="/admin" className="no-underline flex items-center">
+            <Logo size={30} comTexto={false} />
           </Link>
-          <span className="text-xs text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded-sm">Admin</span>
+          <span className="text-xs text-white/50 uppercase tracking-wider bg-panel-2 px-2 py-1 rounded-sm">Admin</span>
         </div>
-        <Link to="/admin" className="text-sm text-gray-400 no-underline hover:text-[#EA580C]">← Voltar</Link>
+        <Link to="/admin" className="text-sm text-white/50 no-underline hover:text-gold">← Voltar</Link>
       </header>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
@@ -208,10 +209,10 @@ export default function AdminForm() {
           {isEdicao ? "Editar imóvel" : "Novo imóvel"}
         </h1>
 
-        {erro && <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-sm text-red-600 text-sm">{erro}</div>}
-        {sucesso && <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-sm text-green-600 text-sm">{sucesso}</div>}
+        {erro && <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-sm text-red-400 text-sm">{erro}</div>}
+        {sucesso && <div className="mb-6 p-4 bg-green-500/10 border border-green-500/30 rounded-sm text-green-400 text-sm">{sucesso}</div>}
 
-        <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 sm:p-8">
+        <div className="bg-panel rounded-lg border border-white/[0.06] shadow-sm p-5 sm:p-8">
           <div className="flex flex-col gap-6">
 
             {/* Título */}
@@ -250,7 +251,7 @@ export default function AdminForm() {
 
             {/* Localização */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#EA580C] mb-4">Localização</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-4">Localização</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div><label className={lbl}>Cidade *</label><input type="text" name="cidade" value={form.cidade} onChange={handleChange} placeholder="Caxias do Sul" className={inp} /></div>
                 <div><label className={lbl}>Bairro *</label><input type="text" name="bairro" value={form.bairro} onChange={handleChange} placeholder="Lourdes" className={inp} /></div>
@@ -264,7 +265,7 @@ export default function AdminForm() {
 
             {/* Características */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#EA580C] mb-4">Características</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-4">Características</p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div><label className={lbl}>Área (m²) *</label><input type="number" name="areaM2" value={form.areaM2} onChange={handleChange} placeholder="180" className={inp} /></div>
                 <div><label className={lbl}>Quartos</label><input type="number" name="quartos" value={form.quartos} onChange={handleChange} placeholder="3" className={inp} /></div>
@@ -277,44 +278,44 @@ export default function AdminForm() {
 
             {/* Exibição na home */}
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#EA580C] mb-4">Exibição na página inicial</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold mb-4">Exibição na página inicial</p>
               <div className="flex flex-col gap-3">
-                <label className="flex items-start gap-3 p-4 bg-gray-50 border border-gray-200 rounded-sm cursor-pointer hover:border-[#EA580C]/40 transition-colors">
+                <label className="flex items-start gap-3 p-4 bg-panel-2 border border-white/10 rounded-sm cursor-pointer hover:border-gold/40 transition-colors">
                   <input
                     type="checkbox"
                     name="slideshow"
                     checked={form.slideshow}
                     onChange={handleChange}
-                    className="mt-0.5 w-4 h-4 accent-[#EA580C] cursor-pointer"
+                    className="mt-0.5 w-4 h-4 accent-gold cursor-pointer"
                   />
                   <span>
-                    <span className="block text-sm font-medium text-gray-900">Aparecer no slideshow da capa</span>
-                    <span className="block text-xs text-gray-400 mt-0.5">O imóvel entra no carrossel de fotos grandes no topo da página inicial.</span>
+                    <span className="block text-sm font-medium text-white">Aparecer no slideshow da capa</span>
+                    <span className="block text-xs text-white/50 mt-0.5">O imóvel entra no carrossel de fotos grandes no topo da página inicial.</span>
                   </span>
                 </label>
-                <label className="flex items-start gap-3 p-4 bg-gray-50 border border-gray-200 rounded-sm cursor-pointer hover:border-[#EA580C]/40 transition-colors">
+                <label className="flex items-start gap-3 p-4 bg-panel-2 border border-white/10 rounded-sm cursor-pointer hover:border-gold/40 transition-colors">
                   <input
                     type="checkbox"
                     name="destaque"
                     checked={form.destaque}
                     onChange={handleChange}
-                    className="mt-0.5 w-4 h-4 accent-[#EA580C] cursor-pointer"
+                    className="mt-0.5 w-4 h-4 accent-gold cursor-pointer"
                   />
                   <span>
-                    <span className="block text-sm font-medium text-gray-900">Aparecer nos destaques</span>
-                    <span className="block text-xs text-gray-400 mt-0.5">O imóvel entra na seção "Destaques" (carrossel de cards) da página inicial.</span>
+                    <span className="block text-sm font-medium text-white">Aparecer nos destaques</span>
+                    <span className="block text-xs text-white/50 mt-0.5">O imóvel entra na seção "Destaques" (carrossel de cards) da página inicial.</span>
                   </span>
                 </label>
               </div>
             </div>
 
             {/* Botões do formulário (dados do imóvel) */}
-            <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 mt-4 pt-6 border-t border-gray-100">
+            <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 mt-4 pt-6 border-t border-white/[0.06]">
               {isEdicao ? (
                 <button
                   onClick={handleAtualizar}
                   disabled={salvando || camposInvalidos}
-                  className="px-8 py-3 bg-[#EA580C] text-white text-sm font-semibold rounded-sm cursor-pointer hover:bg-[#C2410C] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                  className="px-8 py-3 bg-gold text-ink text-sm font-semibold rounded-sm cursor-pointer hover:bg-gold-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                 >
                   {salvando ? "Salvando..." : "Atualizar"}
                 </button>
@@ -322,7 +323,7 @@ export default function AdminForm() {
                 <button
                   onClick={handleCriarRascunho}
                   disabled={salvando || camposInvalidos}
-                  className="px-8 py-3 bg-[#EA580C] text-white text-sm font-semibold rounded-sm cursor-pointer hover:bg-[#C2410C] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                  className="px-8 py-3 bg-gold text-ink text-sm font-semibold rounded-sm cursor-pointer hover:bg-gold-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                 >
                   {salvando ? "Salvando..." : "Criar rascunho"}
                 </button>
@@ -330,12 +331,12 @@ export default function AdminForm() {
                 <button
                   onClick={handleSalvarRascunho}
                   disabled={salvando || camposInvalidos}
-                  className="px-8 py-3 border border-[#EA580C] text-[#EA580C] text-sm font-semibold rounded-sm cursor-pointer hover:bg-[#EA580C]/5 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                  className="px-8 py-3 border border-gold text-gold text-sm font-semibold rounded-sm cursor-pointer hover:bg-gold/5 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                 >
                   {salvando ? "Salvando..." : "Salvar alterações do rascunho"}
                 </button>
               )}
-              <Link to="/admin" className="px-8 py-3 border border-gray-200 text-gray-500 no-underline text-sm font-medium rounded-sm hover:bg-gray-50 transition-all flex items-center justify-center">
+              <Link to="/admin" className="px-8 py-3 border border-white/10 text-white/60 no-underline text-sm font-medium rounded-sm hover:bg-panel-2 transition-all flex items-center justify-center">
                 {effectiveId ? "Sair" : "Cancelar"}
               </Link>
             </div>
@@ -348,17 +349,17 @@ export default function AdminForm() {
             <GaleriaFotos agenciamentoId={effectiveId} onCountChange={setQtdFotos} />
           </div>
         ) : (
-          <p className="mt-6 text-center text-sm text-gray-400">
+          <p className="mt-6 text-center text-sm text-white/50">
             Crie o rascunho acima para liberar o envio das fotos.
           </p>
         )}
 
         {/* Barra de publicação — apenas no fluxo de cadastro (rascunho oculto) */}
         {!isEdicao && salvoId && (
-          <div className="mt-6 bg-white rounded-lg border border-gray-100 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="mt-6 bg-panel rounded-lg border border-white/[0.06] shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-gray-900">Pronto para publicar?</p>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-sm font-medium text-white">Pronto para publicar?</p>
+              <p className="text-xs text-white/50 mt-0.5">
                 {qtdFotos === 0
                   ? "Este imóvel está oculto do site. Adicione ao menos uma foto para poder publicar."
                   : `Ao publicar, o imóvel entra no site como "${form.status}".`}
@@ -367,7 +368,7 @@ export default function AdminForm() {
             <button
               onClick={handlePublicar}
               disabled={salvando || qtdFotos === 0}
-              className="px-8 py-3 bg-[#EA580C] text-white text-sm font-semibold rounded-sm cursor-pointer hover:bg-[#C2410C] disabled:opacity-40 disabled:cursor-not-allowed transition-all whitespace-nowrap"
+              className="px-8 py-3 bg-gold text-ink text-sm font-semibold rounded-sm cursor-pointer hover:bg-gold-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all whitespace-nowrap"
             >
               {salvando ? "Publicando..." : "Publicar imóvel"}
             </button>
