@@ -143,7 +143,7 @@ export default function PropertyPage() {
   if (loading)
     return (
       <div className="min-h-screen flex items-center justify-center pt-[68px]">
-        <div className="w-10 h-10 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-2 border-gold border-t-transparent rounded-full animate-spin" />
       </div>
     );
 
@@ -151,31 +151,31 @@ export default function PropertyPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center pt-[68px] gap-6">
         <span className="text-4xl">🏠</span>
-        <p className="text-gray-400 text-lg">Imóvel não encontrado.</p>
-        <Link to="/" className="px-6 py-3 bg-[#EA580C] text-white no-underline text-sm font-semibold rounded-sm">
+        <p className="text-white/50 text-lg">Imóvel não encontrado.</p>
+        <Link to="/" className="px-6 py-3 bg-gold text-ink no-underline text-sm font-semibold rounded-sm">
           ← Voltar
         </Link>
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-[#FFFDF9]">
+    <div className="min-h-screen bg-ink">
       {/* ══ GALERIA ══ */}
       <section
-        className="group relative w-full h-[72vh] min-h-[500px] max-h-[720px] bg-gray-900 overflow-hidden"
+        className="group relative w-full h-[72vh] min-h-[500px] max-h-[720px] bg-black overflow-hidden"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
         {/* Faixa "Vendido" sobre a galeria */}
         {imovel.status === "VENDIDO" && (
-          <div className="absolute top-5 left-5 z-20 px-4 py-2 bg-gray-900/90 text-white text-sm font-bold uppercase tracking-[0.15em] rounded-sm select-none">
+          <div className="absolute top-5 left-5 z-20 px-4 py-2 bg-black/90 text-white text-sm font-bold uppercase tracking-[0.15em] rounded-sm select-none">
             Vendido
           </div>
         )}
         {fotos.length === 0 ? (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100 gap-3">
+          <div className="w-full h-full flex flex-col items-center justify-center bg-panel-2 gap-3">
             <span className="text-6xl">📷</span>
-            <p className="text-gray-400">Sem fotos disponíveis</p>
+            <p className="text-white/50">Sem fotos disponíveis</p>
           </div>
         ) : (
           <>
@@ -228,7 +228,7 @@ export default function PropertyPage() {
                       onClick={() => setCurrentIdx(i)}
                       className={`flex-shrink-0 w-20 h-[54px] rounded-sm overflow-hidden border-2 border-solid transition-all duration-200 cursor-pointer ${
                         i === currentIdx
-                          ? "border-white opacity-100 scale-[1.07] shadow-lg"
+                          ? "border-gold opacity-100 scale-[1.07] shadow-lg"
                           : "border-white/30 opacity-45 hover:opacity-75 hover:border-white/60"
                       }`}
                     >
@@ -245,7 +245,7 @@ export default function PropertyPage() {
 
               <button
                 onClick={() => openLightbox(currentIdx)}
-                className="flex-shrink-0 px-4 py-2.5 bg-white/95 backdrop-blur-sm text-gray-800 text-xs font-semibold rounded-sm shadow-md flex items-center gap-2 cursor-pointer hover:bg-white hover:shadow-lg transition-all border-none"
+                className="flex-shrink-0 px-4 py-2.5 bg-black/70 backdrop-blur-sm text-white text-xs font-semibold rounded-sm shadow-md flex items-center gap-2 cursor-pointer border border-solid border-white/20 hover:bg-gold hover:text-ink hover:border-gold transition-all"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <rect x="3" y="3" width="7" height="7" rx="1" />
@@ -325,7 +325,7 @@ export default function PropertyPage() {
                   onClick={(e) => { e.stopPropagation(); setLightboxIdx(i); }}
                   className={`flex-shrink-0 w-16 h-11 rounded overflow-hidden border-2 border-solid transition-all duration-200 cursor-pointer ${
                     i === lightboxIdx
-                      ? "border-white opacity-100 scale-110"
+                      ? "border-gold opacity-100 scale-110"
                       : "border-transparent opacity-40 hover:opacity-70"
                   }`}
                 >
@@ -346,11 +346,11 @@ export default function PropertyPage() {
       <div className="max-w-6xl mx-auto px-6 py-12">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm mb-10">
-          <Link to="/" className="no-underline text-gray-400 hover:text-[#EA580C]">Home</Link>
-          <span className="text-gray-300">/</span>
-          <Link to="/#catalogo" className="no-underline text-gray-400 hover:text-[#EA580C]">Imóveis</Link>
-          <span className="text-gray-300">/</span>
-          <span className="text-gray-600 truncate max-w-[200px]">{imovel.titulo}</span>
+          <Link to="/" className="no-underline text-white/50 hover:text-gold">Home</Link>
+          <span className="text-white/35">/</span>
+          <Link to="/#catalogo" className="no-underline text-white/50 hover:text-gold">Imóveis</Link>
+          <span className="text-white/35">/</span>
+          <span className="text-white/70 truncate max-w-[200px]">{imovel.titulo}</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10">
@@ -358,17 +358,17 @@ export default function PropertyPage() {
           <div className="flex flex-col gap-8">
             <div>
               <div className="flex items-center gap-2.5 mb-4 flex-wrap">
-                <span className="px-3 py-1 bg-[#EA580C] text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">{imovel.tipoImovel}</span>
-                <span className="px-3 py-1 bg-[#EA580C]/10 text-[#EA580C] text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">{imovel.codigoAgs}</span>
+                <span className="px-3 py-1 bg-gold text-ink text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">{imovel.tipoImovel}</span>
+                <span className="px-3 py-1 bg-gold/10 text-gold text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">{imovel.codigoAgs}</span>
                 {imovel.status === "RESERVADO" && (
-                  <span className="px-3 py-1 bg-amber-100 text-amber-700 text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">Reservado</span>
+                  <span className="px-3 py-1 bg-amber-500/15 text-amber-300 text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">Reservado</span>
                 )}
                 {imovel.status === "VENDIDO" && (
-                  <span className="px-3 py-1 bg-gray-900 text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">Vendido</span>
+                  <span className="px-3 py-1 bg-black text-white text-[.68rem] font-semibold uppercase tracking-wider rounded-sm">Vendido</span>
                 )}
                 <button
                   onClick={handleCompartilhar}
-                  className="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-[#EA580C]/25 text-[#EA580C] text-xs font-semibold rounded-sm cursor-pointer hover:bg-[#EA580C] hover:text-white hover:border-[#EA580C] transition-all"
+                  className="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 bg-panel border border-gold/25 text-gold text-xs font-semibold rounded-sm cursor-pointer hover:bg-gold hover:text-ink hover:border-gold transition-all"
                 >
                   {copiado ? (
                     <>
@@ -389,7 +389,7 @@ export default function PropertyPage() {
                 </button>
               </div>
               <h1 className="text-3xl md:text-[2.5rem] font-bold tracking-tight leading-tight mb-3">{imovel.titulo}</h1>
-              <p className="text-gray-400 flex items-center gap-2">
+              <p className="text-white/50 flex items-center gap-2">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
                 </svg>
@@ -407,24 +407,24 @@ export default function PropertyPage() {
               ]
                 .filter((c) => c.s)
                 .map((c, i) => (
-                  <div key={i} className="bg-[#FFF7ED] border border-[#EA580C]/10 rounded-sm p-5 text-center">
-                    <p className="text-2xl font-bold text-[#EA580C] mb-1">{c.v}</p>
-                    <p className="text-[.7rem] text-gray-400 uppercase tracking-wider">{c.l}</p>
+                  <div key={i} className="bg-panel border border-gold/10 rounded-sm p-5 text-center">
+                    <p className="text-2xl font-bold text-gold mb-1">{c.v}</p>
+                    <p className="text-[.7rem] text-white/50 uppercase tracking-wider">{c.l}</p>
                   </div>
                 ))}
             </div>
 
             {/* Descrição */}
             {imovel.descricao && (
-              <div className="bg-[#FFF7ED]/70 border border-[#EA580C]/10 rounded-sm p-8">
-                <h3 className="text-[.7rem] font-semibold uppercase tracking-[.14em] text-[#EA580C] mb-5">Sobre este imóvel</h3>
-                <p className="text-gray-600 leading-[1.9] text-[.95rem]">{imovel.descricao}</p>
+              <div className="bg-panel border border-gold/10 rounded-sm p-8">
+                <h3 className="text-[.7rem] font-semibold uppercase tracking-[.14em] text-gold mb-5">Sobre este imóvel</h3>
+                <p className="text-white/70 leading-[1.9] text-[.95rem]">{imovel.descricao}</p>
               </div>
             )}
 
             {/* Localização */}
-            <div className="bg-[#FFF7ED]/70 border border-[#EA580C]/10 rounded-sm p-8">
-              <h3 className="text-[.7rem] font-semibold uppercase tracking-[.14em] text-[#EA580C] mb-5">Localização</h3>
+            <div className="bg-panel border border-gold/10 rounded-sm p-8">
+              <h3 className="text-[.7rem] font-semibold uppercase tracking-[.14em] text-gold mb-5">Localização</h3>
               <div className="grid grid-cols-2 gap-5 text-sm">
                 {[
                   { l: "Cidade", v: imovel.cidade },
@@ -435,8 +435,8 @@ export default function PropertyPage() {
                   .filter((x) => x.v)
                   .map((x, i) => (
                     <div key={i}>
-                      <p className="text-gray-400 text-[.7rem] uppercase tracking-wider mb-1">{x.l}</p>
-                      <p className="text-gray-800 font-medium">{x.v}</p>
+                      <p className="text-white/50 text-[.7rem] uppercase tracking-wider mb-1">{x.l}</p>
+                      <p className="text-white/90 font-medium">{x.v}</p>
                     </div>
                   ))}
               </div>
@@ -445,26 +445,26 @@ export default function PropertyPage() {
 
           {/* Coluna lateral */}
           <div className="lg:sticky lg:top-[92px] lg:self-start flex flex-col gap-5">
-            <div className="bg-white border border-gray-100 rounded-lg overflow-hidden shadow-md">
-              <div className="h-1.5 bg-gradient-to-r from-[#EA580C] to-[#F97316]" />
+            <div className="bg-panel border border-gold/20 rounded-lg overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+              <div className="h-1.5 bg-gradient-to-r from-gold-700 via-gold-200 to-gold-700" />
               <div className="p-8">
-                <p className="text-[.7rem] text-gray-400 uppercase tracking-wider mb-2">Valor de venda</p>
-                <p className="text-[2.2rem] font-bold text-[#EA580C] mb-2 leading-tight">{fmt(imovel.valorVenda)}</p>
-                <p className="text-[.68rem] text-gray-400 italic mb-6 leading-snug">* Valor sujeito a alteração sem aviso prévio. Consulte a corretora para o valor atualizado.</p>
+                <p className="text-[.7rem] text-white/50 uppercase tracking-wider mb-2">Valor de venda</p>
+                <p className="text-[2.2rem] font-bold text-gold mb-2 leading-tight">{fmt(imovel.valorVenda)}</p>
+                <p className="text-[.68rem] text-white/50 italic mb-6 leading-snug">* Valor sujeito a alteração sem aviso prévio. Consulte a corretora para o valor atualizado.</p>
                 <WhatsAppButton mensagem={`Olá! Tenho interesse no imóvel ${imovel.codigoAgs} — ${imovel.titulo}. Aguardo seu contato. Obrigado!`} />
-                <p className="text-[.7rem] text-gray-400 mt-4 text-center">Resposta em até 2 horas</p>
+                <p className="text-[.7rem] text-white/50 mt-4 text-center">Resposta em até 2 horas</p>
               </div>
             </div>
-            <div className="bg-[#FFF7ED] border border-[#EA580C]/10 rounded-lg p-8">
+            <div className="bg-panel border border-gold/10 rounded-lg p-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-20 h-20 bg-[#EA580C] rounded-full flex items-center justify-center text-white font-bold text-xl"><img src="/images/Foto_5.jpg" alt="Raquel" className="w-full h-full object-cover object-center rounded-full" /></div>
+                <div className="w-20 h-20 bg-gold rounded-full flex items-center justify-center text-ink font-bold text-xl"><img src="/images/Foto_5.jpg" alt="Raquel" className="w-full h-full object-cover object-center rounded-full" /></div>
                 <div>
                   <p className="font-semibold text-lg">Raquel Marinho</p>
-                  <p className="text-gray-400 text-sm">Corretora de imóveis</p>
-                  <p className="text-gray-400 text-sm">CRECI 82238-F</p>
+                  <p className="text-white/50 text-sm">Corretora de imóveis</p>
+                  <p className="text-white/50 text-sm">CRECI 82238-F</p>
                 </div>
               </div>
-              <p className="text-gray-500 text-sm leading-relaxed">Atendimento personalizado para encontrar o imóvel ideal.</p>
+              <p className="text-white/60 text-sm leading-relaxed">Atendimento personalizado para encontrar o imóvel ideal.</p>
             </div>
           </div>
         </div>
@@ -472,19 +472,19 @@ export default function PropertyPage() {
 
       {/* ══ OUTROS IMÓVEIS ══ */}
       {outros.length > 0 && (
-        <section className="bg-[#FAF4EE] border-t border-[#EA580C]/10 py-20 px-[6vw]">
+        <section className="bg-black border-t border-gold/10 py-20 px-[6vw]">
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center justify-between mb-10">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="block w-6 h-[1.5px] bg-[#EA580C]" />
-                  <span className="text-[.7rem] font-semibold uppercase tracking-[.12em] text-[#EA580C]">Explore mais</span>
+                  <span className="block w-6 h-[1.5px] bg-gold" />
+                  <span className="text-[.7rem] font-semibold uppercase tracking-[.12em] text-gold">Explore mais</span>
                 </div>
                 <h2 className="text-2xl font-bold tracking-tight">Outros imóveis que podem te interessar</h2>
               </div>
               <Link
                 to="/#catalogo"
-                className="hidden md:flex items-center gap-2 text-sm font-medium text-[#EA580C] no-underline hover:underline"
+                className="hidden md:flex items-center gap-2 text-sm font-medium text-gold no-underline hover:underline"
               >
                 Ver todos →
               </Link>
@@ -496,7 +496,7 @@ export default function PropertyPage() {
             </div>
             <Link
               to="/#catalogo"
-              className="mt-8 md:hidden flex items-center justify-center gap-2 text-sm font-medium text-[#EA580C] no-underline hover:underline"
+              className="mt-8 md:hidden flex items-center justify-center gap-2 text-sm font-medium text-gold no-underline hover:underline"
             >
               Ver todos os imóveis →
             </Link>

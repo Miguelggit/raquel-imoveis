@@ -1,20 +1,21 @@
+import Logo from "./Logo";
 import { Link } from "react-router-dom";import { FaInstagram } from 'react-icons/fa';
 
 const InstagramIcon = () => <FaInstagram size={30} />;   
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1C1008] text-white relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#EA580C]/60 to-transparent" />
-      <div className="absolute top-[-10%] right-[-5%] w-[350px] h-[350px] rounded-full bg-[#EA580C] opacity-[0.05] blur-[100px] pointer-events-none" />
+    <footer className="bg-black text-white relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+      <div className="absolute top-[-10%] right-[-5%] w-[350px] h-[350px] rounded-full bg-gold opacity-[0.05] blur-[100px] pointer-events-none" />
       <div className="px-[6vw] py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div>
-            <Link to="/" className="text-2xl font-bold tracking-tight no-underline text-white">Raquel<span className="text-[#EA580C]">.</span></Link>
+            <Link to="/" className="no-underline inline-block"><Logo size={48} /></Link>
             <p className="mt-4 text-sm text-white/50 leading-relaxed max-w-xs">Agenciamentos imobiliários em Caxias do Sul e região. Atendimento personalizado.</p>
           </div>
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[.12em] text-[#EA580C] mb-5">Navegação</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[.12em] text-gold mb-5">Navegação</h4>
             <ul className="list-none flex flex-col gap-3">
               <li><a href="/" className="text-sm text-white/50 no-underline hover:text-white transition-colors">Imóveis</a></li>
               <li><Link to="/sobre" className="text-sm text-white/50 no-underline hover:text-white transition-colors">Sobre</Link></li>
@@ -22,7 +23,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-[.12em] text-[#EA580C] mb-5">Contato</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-[.12em] text-gold mb-5">Contato</h4>
             <ul className="list-none flex flex-col gap-3">
               <li className="text-sm text-white/50">Caxias do Sul, RS</li>
               <li>

@@ -11,8 +11,8 @@ export default function PhotoGallery({ fotos }: PhotoGalleryProps) {
 
   if (fotos.length === 0) {
     return (
-      <div className="w-full h-[400px] bg-gray-100 flex items-center justify-center rounded-sm">
-        <p className="text-gray-400">Nenhuma foto disponível</p>
+      <div className="w-full h-[400px] bg-panel-2 flex items-center justify-center rounded-sm">
+        <p className="text-white/50">Nenhuma foto disponível</p>
       </div>
     );
   }
@@ -22,7 +22,7 @@ export default function PhotoGallery({ fotos }: PhotoGalleryProps) {
   return (
     <div>
       {/* Foto principal */}
-      <div className="w-full h-[500px] rounded-sm overflow-hidden mb-3 bg-gray-100">
+      <div className="w-full h-[500px] rounded-sm overflow-hidden mb-3 bg-panel-2">
         <img
           src={mainUrl}
           alt={fotos[selected].nomeArquivo}
@@ -39,7 +39,7 @@ export default function PhotoGallery({ fotos }: PhotoGalleryProps) {
               onClick={() => setSelected(i)}
               className={`flex-shrink-0 w-20 h-20 rounded-sm overflow-hidden border-2 transition-all cursor-pointer ${
                 i === selected
-                  ? "border-[#EA580C] opacity-100"
+                  ? "border-gold opacity-100"
                   : "border-transparent opacity-60 hover:opacity-80"
               }`}
             >

@@ -1,3 +1,4 @@
+import Logo from "../../components/Logo";
 import { useState, useEffect, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import type { Agenciamento, Foto } from "../../types";
@@ -77,23 +78,23 @@ export default function AdminPhotos() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-ink flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-gold border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-ink">
       {/* Header */}
-      <header className="bg-white border-b border-gray-100 px-4 sm:px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+      <header className="bg-panel border-b border-white/[0.06] px-4 sm:px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div className="flex items-center gap-2 sm:gap-4">
-          <Link to="/admin" className="text-xl font-bold tracking-tight no-underline text-gray-900">
-            Raquel<span className="text-[#EA580C]">.</span>
+          <Link to="/admin" className="no-underline flex items-center">
+            <Logo size={30} comTexto={false} />
           </Link>
-          <span className="text-xs text-gray-400 uppercase tracking-wider bg-gray-100 px-2 py-1 rounded-sm">Admin</span>
+          <span className="text-xs text-white/50 uppercase tracking-wider bg-panel-2 px-2 py-1 rounded-sm">Admin</span>
         </div>
-        <Link to="/admin" className="text-sm text-gray-400 no-underline hover:text-[#EA580C]">← Voltar</Link>
+        <Link to="/admin" className="text-sm text-white/50 no-underline hover:text-gold">← Voltar</Link>
       </header>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
@@ -101,18 +102,18 @@ export default function AdminPhotos() {
         <div className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight">Fotos do imóvel</h1>
           {imovel && (
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-sm text-white/50 mt-1">
               {imovel.codigoAgs} — {imovel.titulo}
             </p>
           )}
         </div>
 
-        {erro && <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-sm text-red-600 text-sm">{erro}</div>}
+        {erro && <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-sm text-red-400 text-sm">{erro}</div>}
 
         {/* Upload */}
-        <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 sm:p-8 mb-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[#EA580C] mb-4">Enviar novas fotos</h2>
-          <p className="text-sm text-gray-400 mb-4">Formatos aceitos: JPEG, PNG, WebP. Selecione uma ou várias fotos de uma vez.</p>
+        <div className="bg-panel rounded-lg border border-white/[0.06] shadow-sm p-5 sm:p-8 mb-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-gold mb-4">Enviar novas fotos</h2>
+          <p className="text-sm text-white/50 mb-4">Formatos aceitos: JPEG, PNG, WebP. Selecione uma ou várias fotos de uma vez.</p>
 
           <div className="flex items-center gap-4">
             <input
@@ -128,35 +129,35 @@ export default function AdminPhotos() {
               htmlFor="foto-upload"
               className={`px-6 py-3 text-sm font-semibold rounded-sm cursor-pointer transition-all ${
                 uploading
-                  ? "bg-gray-200 text-gray-400 cursor-not-allowed"
-                  : "bg-[#EA580C] text-white hover:bg-[#C2410C]"
+                  ? "bg-white/10 text-white/50 cursor-not-allowed"
+                  : "bg-gold text-ink hover:bg-gold-600"
               }`}
             >
               {uploading ? "Enviando..." : "Selecionar fotos"}
             </label>
             {uploading && (
-              <div className="w-5 h-5 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-gold border-t-transparent rounded-full animate-spin" />
             )}
           </div>
         </div>
 
         {/* Fotos existentes */}
-        <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-5 sm:p-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[#EA580C] mb-1">
+        <div className="bg-panel rounded-lg border border-white/[0.06] shadow-sm p-5 sm:p-8">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-gold mb-1">
             Fotos cadastradas ({fotos.length})
           </h2>
-          <p className="text-xs text-gray-400 mb-4">A foto de <b>capa</b> (★) é a que aparece no card do catálogo e no slideshow da capa.</p>
+          <p className="text-xs text-white/50 mb-4">A foto de <b>capa</b> (★) é a que aparece no card do catálogo e no slideshow da capa.</p>
 
           {fotos.length === 0 ? (
             <div className="text-center py-12">
               <span className="text-4xl block mb-3">📷</span>
-              <p className="text-gray-400">Nenhuma foto cadastrada</p>
-              <p className="text-xs text-gray-300 mt-1">Use o botão acima para enviar</p>
+              <p className="text-white/50">Nenhuma foto cadastrada</p>
+              <p className="text-xs text-white/35 mt-1">Use o botão acima para enviar</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {fotos.map((foto, i) => (
-                <div key={foto.id} className={`relative group rounded-sm overflow-hidden border ${foto.principal ? "border-[#EA580C] ring-2 ring-[#EA580C]" : "border-gray-100"}`}>
+                <div key={foto.id} className={`relative group rounded-sm overflow-hidden border ${foto.principal ? "border-gold ring-2 ring-gold" : "border-white/[0.06]"}`}>
                   <img
                     src={fotoService.getUrlImagem(foto.nomeArmazenado)}
                     alt={foto.nomeArquivo}
@@ -167,7 +168,7 @@ export default function AdminPhotos() {
                     {!foto.principal && (
                       <button
                         onClick={() => handleDefinirCapa(foto.id)}
-                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 px-3 py-1.5 bg-white/95 text-gray-800 text-[.7rem] font-semibold rounded-sm border-none cursor-pointer transition-all hover:bg-white shadow-sm"
+                        className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 px-3 py-1.5 bg-black/75 backdrop-blur-sm text-white text-[.7rem] font-semibold rounded-sm border border-solid border-white/20 cursor-pointer transition-all hover:bg-gold hover:text-ink hover:border-gold shadow-sm"
                       >
                         Tornar capa
                       </button>
@@ -182,7 +183,7 @@ export default function AdminPhotos() {
                   {/* Badge: capa ou posição */}
                   <div className="absolute top-2 left-2">
                     {foto.principal ? (
-                      <span className="px-2 py-1 bg-[#EA580C] text-white text-[.65rem] font-semibold rounded-sm">★ Capa</span>
+                      <span className="px-2 py-1 bg-gold text-ink text-[.65rem] font-semibold rounded-sm">★ Capa</span>
                     ) : (
                       <span className="px-2 py-1 bg-black/50 text-white text-[.65rem] rounded-sm">{i + 1}</span>
                     )}
@@ -198,13 +199,13 @@ export default function AdminPhotos() {
           <div className="mt-6 flex gap-4">
             <Link
               to={`/admin/editar/${imovel.id}`}
-              className="text-sm text-[#EA580C] no-underline hover:underline"
+              className="text-sm text-gold no-underline hover:underline"
             >
               Editar dados do imóvel →
             </Link>
             <Link
               to={`/imovel/${imovel.id}`}
-              className="text-sm text-gray-400 no-underline hover:underline"
+              className="text-sm text-white/50 no-underline hover:underline"
             >
               Ver no site →
             </Link>

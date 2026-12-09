@@ -1,17 +1,53 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
 @import "tailwindcss";
+
+/*
+ * Identidade visual — preto & dourado (extraída da logo NEW_LOGO_RAQUEL).
+ * Tons medidos na arte: #B06814 · #D78517 · #EAA32D · #FAC857 · #FDDA7C
+ */
+@theme {
+  --color-gold-100: #FAE5A6;
+  --color-gold-200: #FDDA7C;
+  --color-gold-300: #FAC857;
+  --color-gold: #E6A532;      /* principal: botões, destaques, links */
+  --color-gold-600: #D78517;  /* hover */
+  --color-gold-700: #B06814;  /* sombra do metal */
+
+  --color-ink: #0A0A0A;       /* fundo das páginas */
+  --color-panel: #131313;     /* cards, modais, header */
+  --color-panel-2: #1B1B1B;   /* inputs e superfícies elevadas */
+
+  --font-display: "Playfair Display", Georgia, serif;
+}
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
-  background: #FFFFFF;
-  color: #1a1a1a;
+  background: var(--color-ink);
+  color: #F2EFE9;
   overflow-x: hidden;
   margin: 0;
   scrollbar-width: thin;
+  color-scheme: dark;
 }
 html {
   scroll-behavior: smooth;
 }
+
+/* Títulos em serifa, ecoando o monograma da logo */
+h1, h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Texto com brilho metálico, igual ao dourado da logo */
+.text-gold-metal {
+  background: linear-gradient(100deg, #B06814 0%, #EAA32D 30%, #FDDA7C 50%, #EAA32D 70%, #B06814 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+::selection { background: rgba(230, 165, 50, 0.35); color: #fff; }
 
 @keyframes scroll {
   0% { transform: translateX(0); }
@@ -23,6 +59,5 @@ html {
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(234,88,12,0.2); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(234,88,12,0.4); }
-html { scroll-behavior: smooth; }
+::-webkit-scrollbar-thumb { background: rgba(230,165,50,0.25); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(230,165,50,0.45); }

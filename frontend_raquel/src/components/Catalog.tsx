@@ -7,18 +7,18 @@ import FilterBar from "./FilterBar";
 
 function CardSkeleton() {
   return (
-    <div className="rounded-lg overflow-hidden bg-white border border-[#EA580C]/10 shadow-sm animate-pulse">
-      <div className="w-full h-[200px] bg-gray-100" />
+    <div className="rounded-lg overflow-hidden bg-panel border border-gold/10 shadow-sm animate-pulse">
+      <div className="w-full h-[200px] bg-panel-2" />
       <div className="p-4 flex flex-col gap-3">
-        <div className="h-2.5 bg-gray-100 rounded w-1/4" />
-        <div className="h-4 bg-gray-100 rounded w-3/4" />
-        <div className="h-3 bg-gray-100 rounded w-1/2" />
+        <div className="h-2.5 bg-panel-2 rounded w-1/4" />
+        <div className="h-4 bg-panel-2 rounded w-3/4" />
+        <div className="h-3 bg-panel-2 rounded w-1/2" />
         <div className="flex gap-3 mt-1">
-          <div className="h-3 bg-gray-100 rounded w-10" />
-          <div className="h-3 bg-gray-100 rounded w-10" />
-          <div className="h-3 bg-gray-100 rounded w-10" />
+          <div className="h-3 bg-panel-2 rounded w-10" />
+          <div className="h-3 bg-panel-2 rounded w-10" />
+          <div className="h-3 bg-panel-2 rounded w-10" />
         </div>
-        <div className="h-5 bg-gray-100 rounded w-1/3 mt-2" />
+        <div className="h-5 bg-panel-2 rounded w-1/3 mt-2" />
       </div>
     </div>
   );
@@ -100,13 +100,13 @@ export default function Catalog() {
   const mostrarVazio = !loading && !initialLoad && imoveis.length === 0;
 
   return (
-    <section id="catalogo" className="py-14 md:py-28 px-4 sm:px-[6vw] bg-gradient-to-b from-[#FAF4EE] via-[#FFF7ED] to-[#FAF4EE]">
+    <section id="catalogo" className="py-14 md:py-28 px-4 sm:px-[6vw] bg-ink">
 
       {/* Cabeçalho: empilhado no mobile, lado a lado no desktop */}
       <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-5 md:gap-6 mb-8 md:mb-14">
         <div>
           <h2 className="text-[clamp(1.6rem,2.8vw,2.5rem)] font-bold tracking-tight">Imóveis</h2>
-          <p className="text-sm text-gray-400 mt-1 transition-all duration-300">
+          <p className="text-sm text-white/50 mt-1 transition-all duration-300">
             {busca
               ? `${totalElements} ${totalElements === 1 ? "resultado" : "resultados"} para "${busca}"`
               : `${totalElements} ${totalElements === 1 ? "imóvel disponível" : "imóveis disponíveis"}`}
@@ -117,7 +117,7 @@ export default function Catalog() {
           {/* Campo de busca */}
           <div className="relative w-full md:w-80">
             <svg
-              className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-200 ${loading && buscaInput ? "text-[#EA580C]" : "text-gray-400"}`}
+              className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-200 ${loading && buscaInput ? "text-gold" : "text-white/50"}`}
               width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
             >
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
@@ -127,19 +127,19 @@ export default function Catalog() {
               value={buscaInput}
               onChange={(e) => handleBuscaChange(e.target.value)}
               placeholder="Buscar por título, bairro, cidade..."
-              className="w-full pl-9 pr-8 py-3 text-sm border border-gray-200 rounded-lg bg-gray-50 text-gray-900 placeholder-gray-400 outline-none focus:border-[#EA580C] focus:bg-white focus:shadow-[0_0_0_3px_rgba(234,88,12,0.08)] transition-all duration-200"
+              className="w-full pl-9 pr-8 py-3 text-sm border border-white/10 rounded-lg bg-panel-2 text-white placeholder-white/30 outline-none focus:border-gold focus:bg-panel focus:shadow-[0_0_0_3px_rgba(230,165,50,0.08)] transition-all duration-200"
             />
             {buscaInput && (
               <button
                 onClick={limparBusca}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 text-gray-500 hover:text-gray-700 border-none cursor-pointer transition-all duration-150 text-xs"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white/60 hover:text-white/80 border-none cursor-pointer transition-all duration-150 text-xs"
               >✕</button>
             )}
           </div>
 
           {/* Barra de progresso sutil ao buscar */}
           <div className="w-full md:w-80 h-[2px] rounded-full overflow-hidden bg-transparent">
-            <div className={`h-full bg-[#EA580C] rounded-full transition-all duration-500 ${loading ? "w-full opacity-40" : "w-0 opacity-0"}`} />
+            <div className={`h-full bg-gold rounded-full transition-all duration-500 ${loading ? "w-full opacity-40" : "w-0 opacity-0"}`} />
           </div> 
 
           <FilterBar tipoAtivo={tipoFiltro} onTipoChange={(t) => { setTipoFiltro(t); setPage(0); }} />
@@ -163,14 +163,14 @@ export default function Catalog() {
       {/* Estado vazio */}
       {mostrarVazio && (
         <div className="text-center py-16">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-50 flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-panel-2 flex items-center justify-center">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
           </div>
-          <p className="text-gray-300 text-base">
+          <p className="text-white/35 text-base">
             {busca ? `Nenhum imóvel encontrado para "${busca}".` : "Nenhum imóvel encontrado para este filtro."}
           </p>
           {busca && (
-            <button onClick={limparBusca} className="mt-3 text-sm text-[#EA580C] bg-transparent border-none cursor-pointer hover:underline">
+            <button onClick={limparBusca} className="mt-3 text-sm text-gold bg-transparent border-none cursor-pointer hover:underline">
               Limpar busca
             </button>
           )}
@@ -183,13 +183,13 @@ export default function Catalog() {
           <button
             onClick={() => setPage((p) => Math.max(0, p - 1))}
             disabled={page === 0}
-            className="px-4 py-2.5 text-sm font-medium uppercase tracking-wide border border-gray-200 rounded-lg bg-transparent text-gray-600 cursor-pointer transition-all hover:border-[#EA580C] hover:text-[#EA580C] disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-4 py-2.5 text-sm font-medium uppercase tracking-wide border border-white/10 rounded-lg bg-transparent text-white/70 cursor-pointer transition-all hover:border-gold hover:text-gold disabled:opacity-30 disabled:cursor-not-allowed"
           >Anterior</button>
-          <span className="text-sm text-gray-400 min-w-[80px] text-center">{page + 1} de {totalPages}</span>
+          <span className="text-sm text-white/50 min-w-[80px] text-center">{page + 1} de {totalPages}</span>
           <button
             onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
             disabled={page >= totalPages - 1}
-            className="px-4 py-2.5 text-sm font-medium uppercase tracking-wide border border-gray-200 rounded-lg bg-transparent text-gray-600 cursor-pointer transition-all hover:border-[#EA580C] hover:text-[#EA580C] disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-4 py-2.5 text-sm font-medium uppercase tracking-wide border border-white/10 rounded-lg bg-transparent text-white/70 cursor-pointer transition-all hover:border-gold hover:text-gold disabled:opacity-30 disabled:cursor-not-allowed"
           >Próxima</button>
         </div>
       )}
