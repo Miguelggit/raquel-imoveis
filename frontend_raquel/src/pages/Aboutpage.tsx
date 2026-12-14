@@ -86,12 +86,12 @@ export default function AboutPage() {
       </section>
 
       {/* ══ SOBRE A RAQUEL ══ */}
-      <section className="py-24 px-[6vw] bg-gradient-to-br from-panel via-panel to-ink">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-16 items-start">
+      <section className="py-16 md:py-24 px-4 sm:px-[6vw] bg-white text-neutral-900">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-10 md:gap-16 items-start">
 
           {/* Foto + números */}
           <div className="flex flex-col items-center gap-6">
-            <div className="w-full aspect-[3/4] rounded-lg overflow-hidden bg-panel-2 border border-white/[0.06] shadow-md relative">
+            <div className="w-full aspect-[3/4] rounded-lg overflow-hidden bg-neutral-200 border border-neutral-200 shadow-xl relative">
               <img
                 src="/images/foto_3.jpg"
                 alt="Raquel - Corretora de Imóveis"
@@ -104,11 +104,11 @@ export default function AboutPage() {
 
             {/* Números abaixo da foto */}
             <div className="w-full grid grid-cols-2 gap-3">
-              <div className="bg-ink border border-gold/20 rounded-lg p-5 text-center shadow-sm shadow-gold/8">
+              <div className="bg-ink border border-gold/20 rounded-lg p-5 text-center shadow-md">
                 <p className="text-2xl font-bold text-gold">2+</p>
                 <p className="text-[.65rem] text-white/50 uppercase tracking-wider mt-1">Anos no mercado</p>
               </div>
-              <div className="bg-ink border border-gold/20 rounded-lg p-5 text-center shadow-sm shadow-gold/8">
+              <div className="bg-ink border border-gold/20 rounded-lg p-5 text-center shadow-md">
                 <p className="text-2xl font-bold text-gold">R$ 2M+</p>
                 <p className="text-[.65rem] text-white/50 uppercase tracking-wider mt-1">VGV</p>
               </div>
@@ -119,10 +119,10 @@ export default function AboutPage() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <span className="block w-8 h-[1.5px] bg-gold" />
-              <span className="text-[.72rem] font-semibold uppercase tracking-[.14em] text-gold">Quem sou eu</span>
+              <span className="text-[.72rem] font-semibold uppercase tracking-[.14em] text-gold-800">Quem sou eu</span>
             </div>
             <h2 className="text-3xl font-bold tracking-tight mb-6">Raquel</h2>
-            <div className="flex flex-col gap-5 text-white/60 leading-[1.85]">
+            <div className="flex flex-col gap-5 text-neutral-600 leading-[1.85]">
               <p>
                 Sou corretora de imóveis há mais de 2 anos, especializada no mercado
                 de Caxias do Sul e região da Serra Gaúcha. Minha missão é tornar a
@@ -216,12 +216,12 @@ export default function AboutPage() {
       </section>
 
       {/* ══ VALORES ══ */}
-      <section className="py-24 px-[6vw] bg-panel">
+      <section className="py-16 md:py-24 px-4 sm:px-[6vw] bg-white text-neutral-900">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <div className="flex items-center gap-3 mb-4 justify-center">
               <span className="block w-8 h-[1.5px] bg-gold" />
-              <span className="text-[.72rem] font-semibold uppercase tracking-[.14em] text-gold">Nossos pilares</span>
+              <span className="text-[.72rem] font-semibold uppercase tracking-[.14em] text-gold-800">Nossos pilares</span>
               <span className="block w-8 h-[1.5px] bg-gold" />
             </div>
             <h2 className="text-3xl font-bold tracking-tight">O que nos diferencia</h2>
@@ -233,10 +233,10 @@ export default function AboutPage() {
               { icon: "👤", title: "Atendimento pessoal", desc: "Entendo suas necessidades, seu momento de vida e seu orçamento para encontrar a melhor opção." },
               { icon: "✨", title: "Curadoria de imóveis", desc: "Cada imóvel foi visitado e avaliado pessoalmente. Qualidade acima de quantidade, sempre." },
             ].map((v, i) => (
-              <div key={i} className="bg-gradient-to-b from-ink to-panel rounded-xl p-10 border border-gold/15 shadow-md shadow-gold/5 transition-all hover:-translate-y-2 hover:shadow-xl hover:shadow-gold/10 hover:border-gold/30">
+              <div key={i} className="bg-neutral-50 rounded-xl p-7 md:p-10 border border-neutral-200 shadow-sm transition-all hover:-translate-y-2 hover:shadow-xl hover:border-gold/60">
                 <span className="text-4xl block mb-6">{v.icon}</span>
                 <h3 className="text-xl font-semibold mb-4">{v.title}</h3>
-                <p className="text-sm text-white/60 leading-[1.8]">{v.desc}</p>
+                <p className="text-sm text-neutral-600 leading-[1.8]">{v.desc}</p>
               </div>
             ))}
           </div>
@@ -244,12 +244,12 @@ export default function AboutPage() {
       </section>
 
       {/* ══ COMO FUNCIONA ══ */}
-      <section className="py-24 px-[6vw] bg-gradient-to-b from-panel to-ink">
+      <section className="py-16 md:py-24 px-4 sm:px-[6vw] bg-neutral-50 text-neutral-900 border-t border-neutral-200">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <div className="flex items-center gap-3 mb-4 justify-center">
               <span className="block w-8 h-[1.5px] bg-gold" />
-              <span className="text-[.72rem] font-semibold uppercase tracking-[.14em] text-gold">Simples e rápido</span>
+              <span className="text-[.72rem] font-semibold uppercase tracking-[.14em] text-gold-800">Simples e rápido</span>
               <span className="block w-8 h-[1.5px] bg-gold" />
             </div>
             <h2 className="text-3xl font-bold tracking-tight">Como funciona</h2>
@@ -262,11 +262,11 @@ export default function AboutPage() {
               { step: "04", title: "Negociação", desc: "Cuido de toda a documentação e negociação" },
             ].map((item, i) => (
               <div key={i} className="text-center">
-                <div className="w-16 h-16 mx-auto mb-5 bg-ink border-2 border-gold rounded-full flex items-center justify-center shadow-lg shadow-gold/15">
+                <div className="w-16 h-16 mx-auto mb-5 bg-ink border-2 border-gold rounded-full flex items-center justify-center shadow-lg shadow-black/15">
                   <span className="text-xl font-bold text-gold font-[family-name:var(--font-display)]">{item.step}</span>
                 </div>
                 <h3 className="font-semibold text-lg mb-2">{item.title}</h3>
-                <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
