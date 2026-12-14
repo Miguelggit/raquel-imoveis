@@ -11,8 +11,8 @@ export default function PhotoGallery({ fotos }: PhotoGalleryProps) {
 
   if (fotos.length === 0) {
     return (
-      <div className="w-full h-[400px] bg-panel-2 flex items-center justify-center rounded-sm">
-        <p className="text-white/50">Nenhuma foto disponível</p>
+      <div className="w-full h-[400px] bg-neutral-200 flex items-center justify-center rounded-sm">
+        <p className="text-neutral-500">Nenhuma foto disponível</p>
       </div>
     );
   }
@@ -22,7 +22,7 @@ export default function PhotoGallery({ fotos }: PhotoGalleryProps) {
   return (
     <div>
       {/* Foto principal */}
-      <div className="w-full h-[500px] rounded-sm overflow-hidden mb-3 bg-panel-2">
+      <div className="w-full h-[500px] rounded-sm overflow-hidden mb-3 bg-neutral-200">
         <img
           src={mainUrl}
           alt={fotos[selected].nomeArquivo}

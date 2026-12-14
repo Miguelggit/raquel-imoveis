@@ -21,8 +21,8 @@ export default function FilterBar({ tipoAtivo, onTipoChange }: FilterBarProps) {
             onClick={() => onTipoChange(t.value)}
             className={`px-4 py-2 rounded-lg text-[.78rem] font-medium uppercase tracking-wide border transition-all duration-150 cursor-pointer whitespace-nowrap ${
               tipoAtivo === t.value
-                ? "bg-gold text-ink border-gold"
-                : "bg-transparent text-white/60 border-white/10 hover:border-gold hover:text-gold active:bg-gold/10"
+                ? "bg-ink text-gold border-ink"
+                : "bg-white text-neutral-600 border-neutral-300 hover:border-gold hover:text-gold-800 active:bg-gold/10"
             }`}
           >
             {t.label}

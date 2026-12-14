@@ -12,6 +12,7 @@
   --color-gold: #E6A532;      /* principal: botões, destaques, links */
   --color-gold-600: #D78517;  /* hover */
   --color-gold-700: #B06814;  /* sombra do metal */
+  --color-gold-800: #8F5410;  /* dourado para TEXTO sobre fundo claro (contraste AA) */
 
   --color-ink: #0A0A0A;       /* fundo das páginas */
   --color-panel: #131313;     /* cards, modais, header */
